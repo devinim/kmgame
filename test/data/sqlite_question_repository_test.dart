@@ -24,6 +24,9 @@ void main() {
         expect(q.normalizedAnswer.runes.length, equals(q.letterCount));
         expect(q.question.trim(), isNotEmpty);
       }
+
+      final totalCount = await repo.fetchTotalQuestionCount();
+      expect(totalCount, greaterThan(5000));
     } finally {
       await helper.close();
     }

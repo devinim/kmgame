@@ -5,7 +5,7 @@ class GameConstants {
   static const int mainGameDurationSeconds = 240; // 4 minutes
   static const int answerDurationSeconds = 20;
 
-  static const Duration correctTransitionDuration = Duration(seconds: 4);
+  static const Duration correctTransitionDuration = Duration(seconds: 2);
   static const Duration failedTransitionDuration = Duration(seconds: 5);
 
   static const int pointsPerLetter = 100;

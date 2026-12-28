@@ -55,6 +55,7 @@ class GameController extends ChangeNotifier {
 
   final List<QuestionResult> _results = <QuestionResult>[];
   String? _errorMessage;
+  int? _totalQuestionCount;
 
   // --- Read-only state getters ---
 
@@ -87,6 +88,22 @@ class GameController extends ChangeNotifier {
 
   List<QuestionResult> get results => List.unmodifiable(_results);
   String? get errorMessage => _errorMessage;
+  int? get totalQuestionCount => _totalQuestionCount;
+
+  /// Loads and caches the total count of playable questions in the database.
+  Future<int> loadTotalQuestionCount() async {
+    final cached = _totalQuestionCount;
+    if (cached != null) return cached;
+    try {
+      final count = await _repository.fetchTotalQuestionCount();
+      if (_disposed) return count;
+      _totalQuestionCount = count;
+      _safeNotify();
+      return count;
+    } catch (_) {
+      return 0;
+    }
+  }
 
   int get unrevealedCount {
     final q = currentQuestion;

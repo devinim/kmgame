@@ -1,17 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../domain/entities/game_state.dart';
+import '../controllers/game_controller.dart';
 import '../widgets/hexagon_tile.dart';
 import 'game_screen.dart';
 
-/// Landing screen introducing the game rules and launching a new session.
-class HomeScreen extends StatelessWidget {
+/// Landing screen introducing the game rules, total available question count,
+/// and launching a new session.
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<GameController>().loadTotalQuestionCount();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     const sampleLetters = ['K', 'E', 'L', 'İ', 'M', 'E'];
+    final totalQuestionCount =
+        context.select<GameController, int?>((c) => c.totalQuestionCount);
 
     return Scaffold(
       body: SafeArea(
@@ -61,6 +80,32 @@ class HomeScreen extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
+                  if (totalQuestionCount != null) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.goldSoft,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: AppColors.gold.withValues(alpha: 0.4),
+                        ),
+                      ),
+                      child: Text(
+                        'Bu versiyonda toplam $totalQuestionCount soru var',
+                        key: const Key('total_question_count_text'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.gold,
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 28),
                   Container(
                     width: double.infinity,

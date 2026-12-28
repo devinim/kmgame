@@ -15,6 +15,9 @@ class _FakeQuestionRepository implements QuestionRepository {
 
   @override
   Future<List<Question>> fetchSessionQuestions() async => questions;
+
+  @override
+  Future<int> fetchTotalQuestionCount() async => questions.length;
 }
 
 String _unrevealedLettersOf(GameController controller) {
@@ -149,7 +152,7 @@ void main() {
       });
     });
 
-    test('correct answer turns green, adds score, waits 4s, and advances', () {
+    test('correct answer turns green, adds score, waits 2s, and advances', () {
       fakeAsync((async) {
         final controller = GameController(
           repository: _FakeQuestionRepository(_build14Questions()),
@@ -171,7 +174,7 @@ void main() {
         expect(controller.score, 300);
         expect(controller.solvedCount, 1);
 
-        async.elapse(const Duration(seconds: 3));
+        async.elapse(const Duration(seconds: 1));
         expect(controller.currentIndex, 0);
 
         async.elapse(const Duration(seconds: 1));

@@ -22,6 +22,9 @@ class _SingleQuestionRepo implements QuestionRepository {
           extraHint: 'isim',
         ),
       ];
+
+  @override
+  Future<int> fetchTotalQuestionCount() async => 1;
 }
 
 void main() {
@@ -355,4 +358,7 @@ class _TwoQuestionRepo implements QuestionRepository {
           answer: 'Mayo',
         ),
       ];
+
+  @override
+  Future<int> fetchTotalQuestionCount() async => 2;
 }

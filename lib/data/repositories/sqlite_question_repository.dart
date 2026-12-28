@@ -61,4 +61,20 @@ class SqliteQuestionRepository implements QuestionRepository {
 
     return sessionQuestions;
   }
+
+  @override
+  Future<int> fetchTotalQuestionCount() async {
+    final db = await _databaseHelper.database;
+    final rows = await db.rawQuery(
+      '''
+      SELECT COUNT(*) AS cnt
+      FROM questions
+      WHERE letter_count BETWEEN ? AND ?
+        AND LENGTH(REPLACE(REPLACE(TRIM(answer), ' ', ''), '-', '')) = letter_count
+      ''',
+      [GameConstants.minLetterCount, GameConstants.maxLetterCount],
+    );
+    if (rows.isEmpty) return 0;
+    return (rows.first['cnt'] as num?)?.toInt() ?? 0;
+  }
 }

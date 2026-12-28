@@ -32,7 +32,7 @@ class SqliteDatabaseHelper {
     final db = await sqflite.databaseFactory.openDatabase(
       dbPath,
       options: sqflite.OpenDatabaseOptions(
-        readOnly: true,
+        readOnly: false,
         singleInstance: explicitDatabasePath == null,
       ),
     );
@@ -60,7 +60,8 @@ class SqliteDatabaseHelper {
       byteData.lengthInBytes,
     );
 
-    final needsCopy = !await targetFile.exists() ||
+    final needsCopy =
+        !await targetFile.exists() ||
         await targetFile.length() != assetBytes.length;
 
     if (needsCopy) {
